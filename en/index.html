@@ -29,7 +29,7 @@
   <link rel="preload" href="../assets/img/real/01-radiovyshka-i-baza-800.webp" as="image" type="image/webp" media="(max-width: 800px)">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/fonts-geist.css?v=16e">
-  <link rel="stylesheet" href="../assets/css/game.css?v=16f">
+  <link rel="stylesheet" href="../assets/css/game.css?v=16g">
   <script>document.documentElement.className = 'js';</script>
 
   <script type="application/ld+json">
@@ -343,7 +343,7 @@
           <p class="gear__slot">Slot 4</p>
           <h3>macOS</h3>
           <dl><dt>Format</dt><dd>zip, universal</dd><dt>System</dt><dd>macOS 11 or newer</dd><dt>Size</dt><dd data-size="macos">—</dd></dl>
-          <p class="gear__how">Right-click the app → Open: the build is not notarized by Apple.</p>
+          <p class="gear__how">Unzip, move SnowOps to Applications and run in Terminal <code>xattr -dr com.apple.quarantine /Applications/SnowOps.app</code> — the build is signed without an Apple ID and not notarized, so without it macOS says the app is damaged or its developer cannot be verified.</p>
           <div class="gear__go"><a class="btn btn--go" data-file="macos" href="https://github.com/Romaxa55/snowops-site/releases/latest">Take</a></div>
         </li>
       </ul>

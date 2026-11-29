@@ -390,6 +390,7 @@ h2 { margin-top: 10px; font: 700 clamp(30px, 4.4vw, 56px)/1.02 var(--brand); let
 .gear dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin-top: 14px; font-size: 14px; }
 .gear dt { font: 500 11px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .gear__how { margin-top: 12px; color: var(--mute); font-size: 13.5px; flex: 1; }
+.gear__how code { font: 500 .9em var(--mono); padding: 1px 5px; border-radius: 4px; background: rgba(238, 243, 248, .08); word-break: break-all; user-select: all; }
 .gear__go { display: flex; gap: 8px; margin-top: 14px; }
 .btn {
   flex: 1; display: inline-flex; justify-content: center; align-items: center; padding: 11px 12px;
