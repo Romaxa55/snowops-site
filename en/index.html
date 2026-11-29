@@ -29,7 +29,7 @@
   <link rel="preload" href="../assets/img/real/01-radiovyshka-i-baza-800.webp" as="image" type="image/webp" media="(max-width: 800px)">
   <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/fonts-geist.css?v=16e">
-  <link rel="stylesheet" href="../assets/css/game.css?v=16f">
+  <link rel="stylesheet" href="../assets/css/game.css?v=16g">
   <script>document.documentElement.className = 'js';</script>
 
   <script type="application/ld+json">
@@ -101,7 +101,7 @@
     </picture>
     <div class="title__shade"></div>
     <div class="title__body wrap">
-      <p class="tag"><i class="dot"></i>ALPHA.18 · Demo · Works offline</p>
+      <p class="tag"><i class="dot"></i>ALPHA.19 · Demo · Works offline</p>
       <h1 class="title__name" id="title-name">SNOWOPS</h1>
       <p class="title__sub">A stealth shooter about one base and one man</p>
       <p class="title__lead">A helicopter, the roof of a moving train, a leap over the fence — and you are in. Thirty-six guards live by the regulations: they change posts, report on the radio, search for the missing. Get through so that nobody ever knows.</p>
@@ -135,7 +135,7 @@
         <li><a href="support.html">Support</a></li>
       </ul>
       <div class="snd" role="group" aria-label="Sound"><button class="snd__btn" type="button" data-snd="music" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg><span>Music</span></button><button class="snd__btn" type="button" data-snd="fx" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Sound</span></button></div>
-      <p class="title__ver"><span id="ver">v0.1.0-alpha.18</span><span class="ver-platforms"> · Android · Windows · Linux · macOS</span> · <b>16+</b></p>
+      <p class="title__ver"><span id="ver">v0.1.0-alpha.19</span><span class="ver-platforms"> · Android · Windows · Linux · macOS</span> · <b>16+</b></p>
     </div>
   </section>
 
@@ -287,17 +287,15 @@
     <div class="screen__body wrap log">
       <div class="log__main">
         <div class="head">
-          <p class="label">Update · ALPHA.18 · 29 November 2026</p>
+          <p class="label">Update · ALPHA.19 · 30 November 2026</p>
           <h2 id="log-title">What's new in this build</h2>
         </div>
         <ul class="log__list">
-          <li>The whole story: seven new missions as downloadable packs — "Gear Up", "Missile Depot", "Guard Mirosh", "High Keep I", "High Keep II", "The Plant" and "The Bomb". The game downloads them from the menu, like missions 2–7; after the last one come the campaign summary and the credits.</li>
-          <li>"Rail Depot" is the first mission again: New Game starts with the drop at the depot. "Silent Air" is a bonus mission, last on the Missions screen; it still ships in the game and is free.</li>
-          <li>The new missions' intros and endings play their own scenes: the train at the missile depot, the cable-car gondola, the Mi-8 at the extraction point, the meltdown timer in the last mission.</li>
-          <li>Vehicles and defences of the last missions: the Su-27 called in by the target designator, the turrets and cameras of the underground HQ, the APC, lifts and blast doors.</li>
-          <li>The grenade sight on slopes and under a crest shows where the grenade will land; soldiers no longer lob grenades under an overhang.</li>
-          <li>Missions 3–14 are walkable on their own surfaces: ladders, ramps, fences, tables and shelves — the hero no longer gets stuck or falls through.</li>
-          <li>Phones: model and weapon textures are compressed for video memory, and the forest of "The Border" is drawn with dozens of times fewer draw calls.</li>
+          <li>The voice-over of the mission 1–6 cutscenes and of the short briefing is re-recorded and says the same words as the subtitles on screen.</li>
+          <li>"Silent Air": Vera speaks Russian in the cutscene and in the hints during the mission; the English voice comes later.</li>
+          <li>The guards' voices and the hum of the ceiling lamps are re-recorded.</li>
+          <li>"Silent Air": the control room has a radio instead of a constant hiss of static — short calls every 8–25 seconds over the hum of the fans.</li>
+          <li>The campaign summary and the time in the credits no longer count the bonus mission; the credits after "Silent Air" show that mission's own time.</li>
         </ul>
         <p class="log__more"><a href="https://github.com/Romaxa55/snowops-site/releases">All changes — on the releases page →</a></p>
       </div>
@@ -345,7 +343,7 @@
           <p class="gear__slot">Slot 4</p>
           <h3>macOS</h3>
           <dl><dt>Format</dt><dd>zip, universal</dd><dt>System</dt><dd>macOS 11 or newer</dd><dt>Size</dt><dd data-size="macos">—</dd></dl>
-          <p class="gear__how">Right-click the app → Open: the build is not notarized by Apple.</p>
+          <p class="gear__how">Unzip, move SnowOps to Applications and run in Terminal <code>xattr -dr com.apple.quarantine /Applications/SnowOps.app</code> — the build is signed without an Apple ID and not notarized, so without it macOS says the app is damaged or its developer cannot be verified.</p>
           <div class="gear__go"><a class="btn btn--go" data-file="macos" href="https://github.com/Romaxa55/snowops-site/releases/latest">Take</a></div>
         </li>
       </ul>
