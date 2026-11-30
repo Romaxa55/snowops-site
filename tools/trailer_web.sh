@@ -8,10 +8,12 @@
 # для ссылки «скачать трейлер (MP4, N МБ)» в index.html и en/index.html.
 #
 # Ролик: картинка мастера как есть (1920x804, 2.39:1), H.264 High@4.0 в два
-# прохода на 3.5 Мбит/с (~28 МБ на 61 с), AAC 160k, faststart — играет в
+# прохода на 2.9 Мбит/с (~24 МБ на 61 с), AAC 160k, faststart — играет в
 # Safari/iOS. Перед кодированием — лёгкий hqdn3d: зерно грейда иначе съедает
 # битрейт, а с шумодавом лица и мелкие детали резче при том же размере
 # (сравнение кадров 2026-10-14: мастер / без шумодава / с ним / 1600x670).
+# Битрейт держит файл под 25 MiB: больше Cloudflare (Workers и Pages) не
+# выкладывает, и деплой падает целиком (2026-11-30: 3.5 Мбит/с давали 26.8 MiB).
 #
 # Кадр заставки — номер кадра в русском мастере (30 к/с: секунды x 30), без
 # титров: картинка ru и en одна и та же. Сменился кадр — поправить
@@ -22,7 +24,7 @@ RU="$1"; EN="$2"; FRAME="$3"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d /tmp/snowops-trailer-web.XXXXXX)
 VF="hqdn3d=1.5:1.5:6:6"
-X264="-c:v libx264 -preset slow -profile:v high -level:v 4.0 -pix_fmt yuv420p -b:v 3500k -maxrate 7000k -bufsize 10000k -g 60 -keyint_min 30 -x264-params aq-mode=3"
+X264="-c:v libx264 -preset slow -profile:v high -level:v 4.0 -pix_fmt yuv420p -b:v 2900k -maxrate 7000k -bufsize 10000k -g 60 -keyint_min 30 -x264-params aq-mode=3"
 
 enc() {
   log="$WORK/$(basename "$2" .mp4)"

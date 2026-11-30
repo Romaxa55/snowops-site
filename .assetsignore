@@ -1,0 +1,10 @@
+# Что Cloudflare не выкладывает на сайт (синтаксис .gitignore).
+# Служебное и исходники; страницы, картинки, ролики и content/ — выкладываются.
+.git
+README.md
+README.en.md
+tools/
+trailer/storyboard.md
+trailer/refs/
+trailer/clips/
+trailer/audio/
