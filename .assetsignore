@@ -8,3 +8,5 @@ trailer/storyboard.md
 trailer/refs/
 trailer/clips/
 trailer/audio/
+wrangler.jsonc
+.wrangler/

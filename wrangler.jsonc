@@ -1,0 +1,12 @@
+// Cloudflare (проект snowops): сайт целиком статический, без кода Worker.
+// Тот же конфиг Cloudflare создавал сам при первой сборке; в репозитории он,
+// чтобы и `wrangler deploy` (main), и `wrangler preview` (ветки) знали имя
+// и папку. Что не выкладывается — .assetsignore.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snowops",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "."
+  }
+}
