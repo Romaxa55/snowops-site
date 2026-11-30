@@ -94,7 +94,7 @@ This repository holds the website sources (static HTML, no build step) and hosts
 
 ## Feedback
 
-Found a bug, the game will not start, or you have an idea: open an [issue](https://github.com/Romaxa55/snowops-site/issues) or write to <support@snowops.game>. Please include your device model, OS version and the game version from the file name.
+Found a bug, the game will not start, or you have an idea: open an [issue](https://github.com/Romaxa55/snowops-site/issues) or write to <snowops.support@proton.me>. Please include your device model, OS version and the game version from the file name.
 
 ---
 
