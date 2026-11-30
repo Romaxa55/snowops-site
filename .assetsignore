@@ -1,7 +1,10 @@
-# Что Cloudflare не выкладывает на сайт (синтаксис .gitignore).
-# Читают его и Worker, и выкладка на Pages (.github/workflows/cloudflare-pages.yml,
-# через rsync --exclude-from: строки с # он тоже пропускает).
-# Служебное и исходники; страницы, картинки, ролики и content/ — выкладываются.
+# Что не выкладывается на Cloudflare Pages (синтаксис .gitignore; читает его
+# rsync --exclude-from в .github/workflows/cloudflare-pages.yml, строки с #
+# он пропускает). Страницы, картинки и content/ — выкладываются.
+#
+# trailer/ целиком: Pages отвечает на Range кодом 200 и всем файлом, а Safari
+# без 206 не играет <video>. Ролики страницы берут с GitHub Pages
+# (romaxa55.github.io/snowops-site/trailer/), там 206 есть.
 .git
 .github/
 .gitignore
@@ -10,9 +13,6 @@
 README.md
 README.en.md
 tools/
-trailer/storyboard.md
-trailer/refs/
-trailer/clips/
-trailer/audio/
+trailer/
 wrangler.jsonc
 .wrangler/

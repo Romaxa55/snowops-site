@@ -1,7 +1,7 @@
 <p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
 <p align="center">
-  <a href="https://romaxa55.github.io/snowops-site/"><img src="assets/img/og.jpg" alt="SnowOps: радиовышка над заснеженной военной базой, кадр из игры" width="100%"></a>
+  <a href="https://snowops.pages.dev/"><img src="assets/img/og.jpg" alt="SnowOps: радиовышка над заснеженной военной базой, кадр из игры" width="100%"></a>
 </p>
 
 <h1 align="center">SnowOps</h1>
@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/Romaxa55/snowops-site/releases/latest"><img alt="Последняя сборка" src="https://img.shields.io/github/v/release/Romaxa55/snowops-site?include_prereleases&label=%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B0&color=e5322b"></a>
   <a href="https://github.com/Romaxa55/snowops-site/releases"><img alt="Загрузок" src="https://img.shields.io/github/downloads/Romaxa55/snowops-site/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D0%BA&color=2b3d57"></a>
-  <a href="https://romaxa55.github.io/snowops-site/"><img alt="Сайт" src="https://img.shields.io/badge/%D1%81%D0%B0%D0%B9%D1%82-snowops-eef3f8?labelColor=0b1420"></a>
+  <a href="https://snowops.pages.dev/"><img alt="Сайт" src="https://img.shields.io/badge/%D1%81%D0%B0%D0%B9%D1%82-snowops-eef3f8?labelColor=0b1420"></a>
   <img alt="Godot 4.7" src="https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white">
   <img alt="16+" src="https://img.shields.io/badge/16%2B-%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82-9db2c9?labelColor=0b1420">
 </p>
@@ -34,7 +34,7 @@ SnowOps — одиночная миссия на заснеженной воен
 | Linux, x86_64 и arm64 | `SnowOps-vX-linux.tar.gz` | `tar xzf`, запустить `SnowOps.x86_64` или `SnowOps.arm64`, общий `SnowOps.pck` рядом |
 | macOS 11+, universal | `SnowOps-vX-macos-universal.zip` | Правый клик → Открыть, либо `xattr -dr com.apple.quarantine SnowOps.app` |
 
-Сборка без нотаризации Apple и без страниц в магазинах: это тестовый этап. Когда игра выйдет в Google Play, App Store и RuStore, ссылки появятся на [сайте](https://romaxa55.github.io/snowops-site/#download).
+Сборка без нотаризации Apple и без страниц в магазинах: это тестовый этап. Когда игра выйдет в Google Play, App Store и RuStore, ссылки появятся на [сайте](https://snowops.pages.dev/#download).
 
 ## Кадры
 
@@ -87,8 +87,8 @@ SnowOps — одиночная миссия на заснеженной воен
 
 ## Сайт и документы
 
-- Сайт: <https://romaxa55.github.io/snowops-site/>
-- [Политика конфиденциальности](https://romaxa55.github.io/snowops-site/privacy.html) · [Пользовательское соглашение](https://romaxa55.github.io/snowops-site/terms.html) · [Удаление данных](https://romaxa55.github.io/snowops-site/data-deletion.html) · [Поддержка](https://romaxa55.github.io/snowops-site/support.html)
+- Сайт: <https://snowops.pages.dev/>
+- [Политика конфиденциальности](https://snowops.pages.dev/privacy) · [Пользовательское соглашение](https://snowops.pages.dev/terms) · [Удаление данных](https://snowops.pages.dev/data-deletion) · [Поддержка](https://snowops.pages.dev/support)
 
 Этот репозиторий — исходники сайта (статический HTML, без сборки) и площадка для релизов. Код самой игры здесь не публикуется.
 
