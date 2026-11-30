@@ -1,0 +1,75 @@
+# Сайт на Cloudflare Pages: проект snowops, адрес https://snowops.pages.dev.
+#
+# Проект создан как Direct Upload, и подключить к нему Git нельзя: Cloudflare
+# не переводит такие проекты на Git-сборку. Поэтому сайт выкладывает этот
+# workflow на каждый push в main. GitHub Pages (romaxa55.github.io/snowops-site)
+# работает как прежде, на него смотрят уже установленные сборки игры.
+#
+# Секреты репозитория: CLOUDFLARE_API_TOKEN (Custom Token с правом
+# Account > Cloudflare Pages > Edit) и CLOUDFLARE_ACCOUNT_ID.
+# Что не выкладывается: .assetsignore.
+name: Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Секреты на месте
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Нет секретов:$missing. Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Wrangler ищет свой конфиг вверх по папкам; папка вне репозитория не
+      # даёт ему подхватить wrangler.jsonc Worker'а.
+      - name: Папка сайта без служебного
+        id: stage
+        run: |
+          site="$RUNNER_TEMP/site"
+          rsync -a --exclude-from=.assetsignore ./ "$site/"
+          # Больше 25 MiB Cloudflare не берёт, и падает вся выкладка.
+          big=$(find "$site" -type f -size +26214400c)
+          if [ -n "$big" ]; then
+            echo "::error::Файлы больше 25 MiB (их место в GitHub Releases): $big"
+            exit 1
+          fi
+          echo "Файлов: $(find "$site" -type f | wc -l), всего $(du -sh "$site" | cut -f1)"
+          echo "subject=$(git log -1 --format=%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Выкладка
+        working-directory: ${{ runner.temp }}
+        env:
+          SUBJECT: ${{ steps.stage.outputs.subject }}
+        run: >-
+          npx --yes wrangler@4 pages deploy site
+          --project-name=snowops
+          --branch=main
+          --commit-hash="$GITHUB_SHA"
+          --commit-message="$SUBJECT"
+          --commit-dirty=false
