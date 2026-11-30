@@ -1,7 +1,7 @@
 <p align="right"><a href="README.md">Русский</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://romaxa55.github.io/snowops-site/"><img src="assets/img/og.jpg" alt="SnowOps: a radio mast over a snowbound military base, in-game shot" width="100%"></a>
+  <a href="https://snowops.pages.dev/"><img src="assets/img/og.jpg" alt="SnowOps: a radio mast over a snowbound military base, in-game shot" width="100%"></a>
 </p>
 
 <h1 align="center">SnowOps</h1>
@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/Romaxa55/snowops-site/releases/latest"><img alt="Latest build" src="https://img.shields.io/github/v/release/Romaxa55/snowops-site?include_prereleases&label=build&color=e5322b"></a>
   <a href="https://github.com/Romaxa55/snowops-site/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Romaxa55/snowops-site/total?label=downloads&color=2b3d57"></a>
-  <a href="https://romaxa55.github.io/snowops-site/"><img alt="Website" src="https://img.shields.io/badge/website-snowops-eef3f8?labelColor=0b1420"></a>
+  <a href="https://snowops.pages.dev/"><img alt="Website" src="https://img.shields.io/badge/website-snowops-eef3f8?labelColor=0b1420"></a>
   <img alt="Godot 4.7" src="https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white">
   <img alt="16+" src="https://img.shields.io/badge/16%2B-age%20rating-9db2c9?labelColor=0b1420">
 </p>
@@ -34,7 +34,7 @@ The game is in **alpha**: it may crash, stutter and surprise you. That is exactl
 | Linux, x86_64 and arm64 | `SnowOps-vX-linux.tar.gz` | `tar xzf`, run `SnowOps.x86_64` or `SnowOps.arm64`; the shared `SnowOps.pck` must stay next to them |
 | macOS 11+, universal | `SnowOps-vX-macos-universal.zip` | Right-click → Open, or `xattr -dr com.apple.quarantine SnowOps.app` |
 
-Builds are not notarized by Apple and there are no store pages yet: this is the testing stage. Store links will appear on the [website](https://romaxa55.github.io/snowops-site/#download) once the game ships on Google Play, the App Store and RuStore.
+Builds are not notarized by Apple and there are no store pages yet: this is the testing stage. Store links will appear on the [website](https://snowops.pages.dev/#download) once the game ships on Google Play, the App Store and RuStore.
 
 ## Screenshots
 
@@ -87,8 +87,8 @@ The game is built with [Godot 4.7](https://godotengine.org). Builds are produced
 
 ## Website and documents
 
-- Website: <https://romaxa55.github.io/snowops-site/>
-- [Privacy policy](https://romaxa55.github.io/snowops-site/privacy.html) · [Terms of use](https://romaxa55.github.io/snowops-site/terms.html) · [Data deletion](https://romaxa55.github.io/snowops-site/data-deletion.html) · [Support](https://romaxa55.github.io/snowops-site/support.html) (in Russian for now)
+- Website: <https://snowops.pages.dev/>
+- [Privacy policy](https://snowops.pages.dev/en/privacy) · [Terms of use](https://snowops.pages.dev/en/terms) · [Data deletion](https://snowops.pages.dev/en/data-deletion) · [Support](https://snowops.pages.dev/en/support)
 
 This repository holds the website sources (static HTML, no build step) and hosts the releases. The game's source code is not published here.
 
