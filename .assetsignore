@@ -1,6 +1,12 @@
 # Что Cloudflare не выкладывает на сайт (синтаксис .gitignore).
+# Читают его и Worker, и выкладка на Pages (.github/workflows/cloudflare-pages.yml,
+# через rsync --exclude-from: строки с # он тоже пропускает).
 # Служебное и исходники; страницы, картинки, ролики и content/ — выкладываются.
 .git
+.github/
+.gitignore
+.nojekyll
+.assetsignore
 README.md
 README.en.md
 tools/
