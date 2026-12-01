@@ -53,15 +53,6 @@
       ]
     },
     {
-      "id": "feature-graphic",
-      "note": "Google Play feature graphic 1024x500, без текста (название добавит стор)",
-      "size": "1664*928",
-      "prompt": "Cinematic wide banner composition: the operative in white winter camouflage and black balaclava in a three-quarter portrait on the right, looking left, a snowbound military base with a red-beacon radio tower small in the left distance, heavy snowfall, calm empty space on the left third.",
-      "outputs": [
-        { "path": "store/google-play/feature-graphic-1024x500.jpg", "vf": "scale=1024:-2,crop=1024:500", "q": 2 }
-      ]
-    },
-    {
       "id": "icon-alt",
       "note": "Запасная иконка 512x512, если текущая не пройдёт; текущая лежит в assets/img/icon-512.png",
       "size": "1328*1328",
