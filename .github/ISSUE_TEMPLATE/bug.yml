@@ -1,0 +1,42 @@
+name: Ошибка в игре / Bug report
+description: Игра зависла, вылетела или ведёт себя не так / The game hung, crashed or misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось / What happened
+      description: Что вы делали и что увидели. На какой миссии, в каком месте. / What you did and what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Отчёт из игры / Report from the game
+      description: "«Об игре» → «Скопировать отчёт» и вставьте сюда. В нём версия, устройство, графика и журнал последней загрузки; личных данных нет. / “About” → “Copy report”, paste it here."
+      render: text
+    validations:
+      required: false
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа / Platform
+      options:
+        - Android (Google Play)
+        - Android (APK с сайта / from the site)
+        - Windows
+        - macOS
+        - Linux
+        - iOS
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Устройство / Device
+      description: Модель телефона или видеокарта / Phone model or GPU
+  - type: textarea
+    id: media
+    attributes:
+      label: Снимок или видео / Screenshot or video
+      description: Перетащите файл сюда, если есть / Drag a file here if you have one
