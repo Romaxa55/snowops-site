@@ -10,6 +10,7 @@
 <p align="center">
   <a href="https://github.com/Romaxa55/snowops-site/releases/latest"><img alt="Последняя сборка" src="https://img.shields.io/github/v/release/Romaxa55/snowops-site?include_prereleases&label=%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B0&color=e5322b"></a>
   <a href="https://github.com/Romaxa55/snowops-site/releases"><img alt="Загрузок" src="https://img.shields.io/github/downloads/Romaxa55/snowops-site/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D0%BA&color=2b3d57"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.snowops.game"><img alt="Google Play" src="https://img.shields.io/badge/Google%20Play-SnowOps-01875f?logo=googleplay&logoColor=white&labelColor=0b1420"></a>
   <a href="https://snowops.pages.dev/"><img alt="Сайт" src="https://img.shields.io/badge/%D1%81%D0%B0%D0%B9%D1%82-snowops-eef3f8?labelColor=0b1420"></a>
   <img alt="Godot 4.7" src="https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white">
   <img alt="16+" src="https://img.shields.io/badge/16%2B-%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82-9db2c9?labelColor=0b1420">
@@ -25,6 +26,8 @@ SnowOps — одиночная миссия на заснеженной воен
 
 ## Скачать тестовую сборку
 
+**Android — в [Google Play](https://play.google.com/store/apps/details?id=com.snowops.game)**: Android 10 и новее, 64 бит, обновления приходят сами. APK ниже — для телефонов без Google Play.
+
 Игра в **альфе**: может падать, тормозить и удивлять. Именно поэтому нужны тестеры. Все сборки лежат в [релизах этого репозитория](https://github.com/Romaxa55/snowops-site/releases/latest), контрольные суммы в `SHA256SUMS`.
 
 | Платформа | Файл | Как запустить |
@@ -34,7 +37,7 @@ SnowOps — одиночная миссия на заснеженной воен
 | Linux, x86_64 и arm64 | `SnowOps-vX-linux.tar.gz` | `tar xzf`, запустить `SnowOps.x86_64` или `SnowOps.arm64`, общий `SnowOps.pck` рядом |
 | macOS 11+, universal | `SnowOps-vX-macos-universal.zip` | Правый клик → Открыть, либо `xattr -dr com.apple.quarantine SnowOps.app` |
 
-Сборка без нотаризации Apple и без страниц в магазинах: это тестовый этап. Когда игра выйдет в Google Play, App Store и RuStore, ссылки появятся на [сайте](https://snowops.pages.dev/#download).
+Сборка для macOS — без нотаризации Apple: это тестовый этап. Игра уже в [Google Play](https://play.google.com/store/apps/details?id=com.snowops.game); когда выйдет в App Store и RuStore, ссылки появятся на [сайте](https://snowops.pages.dev/#download).
 
 ## Кадры
 
@@ -81,7 +84,7 @@ SnowOps — одиночная миссия на заснеженной воен
 
 | Сейчас | Дальше |
 |---|---|
-| Альфа, русский язык, один уровень для прохождения | Английская версия, собственные модели и уровни, выход в Google Play, App Store и RuStore, затем Steam |
+| Альфа, русский язык, один уровень для прохождения | Английская версия, собственные модели и уровни, выход в App Store и RuStore, затем Steam |
 
 Игра делается на [Godot 4.7](https://godotengine.org). Сборки собираются автоматически из приватного репозитория с кодом по релизному тегу и публикуются сюда.
 
