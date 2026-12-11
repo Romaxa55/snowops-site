@@ -1,10 +1,12 @@
-/* Страница «скачать на Android»: QR и кнопка на ПОСЛЕДНЮЮ сборку.
+/* Страница «скачать на Android»: QR и кнопка ведут в Google Play, ниже —
+ * ссылка на ПОСЛЕДНИЙ APK для телефонов без Google Play (#3493).
  *
- * ЗАЧЕМ ОТДЕЛЬНАЯ СТРАНИЦА. Имя файла сборки содержит версию
- * (SnowOps-v0.1.0-alpha.8-android-arm64.apk), так что постоянной ссылки
- * на сам APK не существует — она менялась бы с каждым выпуском, а
- * напечатанный или разосланный QR-код переделать уже нельзя. Адрес этой
- * страницы постоянен, а версию она находит сама при каждом заходе.
+ * ЗАЧЕМ ОТДЕЛЬНАЯ СТРАНИЦА. Адрес snowops.pages.dev/android уже разослан
+ * и напечатан QR-кодами, переделать их нельзя. Раньше он вёл на APK, теперь
+ * на магазин. Адрес магазина постоянный (имя пакета не меняется), поэтому QR
+ * ведёт прямо в Google Play. Имя файла APK содержит версию
+ * (SnowOps-v0.1.0-alpha.8-android-arm64.apk), постоянной ссылки на него нет:
+ * её страница находит сама при каждом заходе.
  *
  * ЯЗЫК берётся из адреса (?lang=en) или из настроек браузера.
  */
@@ -12,39 +14,36 @@
   'use strict';
 
   var REPO = 'Romaxa55/snowops-site';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.snowops.game';
 
   var TEXT = {
     ru: {
       title: 'SnowOps для Android',
       version: 'Версия',
       size: 'Размер',
-      button: 'Скачать APK',
+      button: 'Открыть в Google Play',
+      apk: 'APK без Google Play',
       scan: 'Наведите камеру телефона',
-      loading: 'Ищем последнюю сборку…',
-      failed: 'Не удалось получить список сборок. Откройте',
-      failedLink: 'страницу релизов',
       steps: [
-        'Скачайте файл и откройте его.',
-        'Android спросит разрешение на установку из этого источника — разрешите.',
-        'Если появится предупреждение Play Защиты, выберите «Всё равно установить».'
+        'Наведите камеру телефона на код или нажмите кнопку.',
+        'В Google Play нажмите «Установить» — обновления будут приходить сами.',
+        'Нужен Android 10 и новее с 64-битным процессором. Телефон без Google Play — возьмите APK ниже (Android 8.0 и новее).'
       ],
-      note: 'Сборка ранняя: это демонстрация одной миссии.'
+      note: 'Ранняя версия: может падать и тормозить — за этим и нужны тестеры.'
     },
     en: {
       title: 'SnowOps for Android',
       version: 'Version',
       size: 'Size',
-      button: 'Download APK',
+      button: 'Open in Google Play',
+      apk: 'APK without Google Play',
       scan: 'Point your phone camera here',
-      loading: 'Looking for the latest build…',
-      failed: 'Could not fetch the build list. Open the',
-      failedLink: 'releases page',
       steps: [
-        'Download the file and open it.',
-        'Android will ask permission to install from this source — allow it.',
-        'If Play Protect warns you, choose "Install anyway".'
+        'Point your phone camera at the code or tap the button.',
+        'In Google Play, tap Install — updates will arrive on their own.',
+        'Needs Android 10 or newer on a 64-bit processor. No Google Play on the phone? Take the APK below (Android 8.0 or newer).'
       ],
-      note: 'This is an early build: a demo of a single mission.'
+      note: 'Early build: it can crash and stutter — that is what testers are for.'
     }
   };
 
@@ -104,27 +103,20 @@
     }
   }
 
+  /* Нашёлся APK последней сборки — ссылка прямо на файл, с версией и размером.
+     Не нашёлся — остаётся ссылка на страницу релизов из разметки. */
   function show(asset, tag) {
-    var btn = byId('get');
-    btn.href = asset.browser_download_url;
-    btn.textContent = t.button;
-    btn.classList.remove('is-waiting');
+    byId('apk').href = asset.browser_download_url;
     byId('version').textContent = t.version + ': ' + tag;
     byId('size').textContent = t.size + ': ' +
         Math.round(asset.size / 1048576) + ' MB';
   }
 
-  function fail() {
-    var btn = byId('get');
-    btn.href = 'https://github.com/' + REPO + '/releases/latest';
-    btn.textContent = t.failedLink;
-    btn.classList.remove('is-waiting');
-    byId('version').textContent = t.failed;
-  }
-
   apply(t);
-  drawQR(location.origin + location.pathname);
-  byId('get').textContent = t.loading;
+  drawQR(PLAY);
+  byId('get').href = PLAY;
+  byId('get').textContent = t.button;
+  byId('apk').textContent = t.apk;
 
   fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=10', {
     headers: { Accept: 'application/vnd.github+json' }
@@ -147,6 +139,5 @@
         }
       }
     }
-    fail();
-  }).catch(fail);
+  }).catch(function () { /* остаётся ссылка на страницу релизов */ });
 })();
